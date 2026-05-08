@@ -22,9 +22,22 @@ async function api(method, path, { body, auth = false } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
-  const data = text ? JSON.parse(text) : null;
+  let data = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { error: { message: text } };
+    }
+  }
   if (!res.ok) {
-    const err = new Error((data && data.error) || `HTTP ${res.status}`);
+    const message =
+      data && data.error && typeof data.error === 'object'
+        ? data.error.message
+        : data && data.error
+          ? data.error
+          : `HTTP ${res.status}`;
+    const err = new Error(message);
     err.status = res.status;
     err.data = data;
     throw err;

@@ -464,15 +464,20 @@ whisper/
 
 ## Serverless / Deno Deploy Deployment
 
-Deno Deploy runs Node apps through its Node compatibility layer (`npm:` specifiers, `node:` builtins, `process.env`). Students write **plain Node + Express** — no Deno-specific APIs, no `deno.json`.
+Deno Deploy can run this as a **dynamic** Node/Express app. If it is configured as a **static** site, the HTML pages may load, but POST requests like `/api/auth/signup` will return plain text such as `Method Not Allowed`, which causes browser errors like `Unexpected token 'M'... is not valid JSON`.
 
 ### Deployment steps
 
 1. Push the repo to GitHub.
 2. Create a new project on Deno Deploy, link to the GitHub repo.
-3. Set entrypoint to `server.js`.
-4. In Deno Deploy's dashboard, set environment variables: `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`. (`PORT` is assigned by the platform.)
-5. Deploy.
+3. Open **Edit build config** and use:
+   - Framework preset: **No Preset**
+   - Install command: `npm install`
+   - Build command: leave empty
+   - Runtime configuration: **Dynamic**
+   - Dynamic entrypoint: `server.js`
+4. In Deno Deploy's dashboard, set environment variables: `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`. Do not rely on the local `.env` file in production.
+5. Deploy, then test `https://your-app.deno.net/health`. It should return JSON: `{ "ok": true }`.
 
 ### Mandatory: cached Mongoose connection
 

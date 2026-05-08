@@ -1,7 +1,16 @@
 {
+  "nodeModulesDir": "auto",
+  "tasks": {
+    "start": "node server.js"
+  },
   "deploy": {
     "org": "mosaleh-dev",
-    "app": "whisper"
+    "app": "whisper",
+    "install": "npm install",
+    "build": "",
+    "runtime": {
+      "type": "dynamic",
+      "entrypoint": "server.js"
+    }
   }
 }
-
