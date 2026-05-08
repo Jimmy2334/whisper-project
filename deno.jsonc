@@ -6,8 +6,6 @@
   "deploy": {
     "org": "mosaleh-dev",
     "app": "whisper",
-    "install": "npm install",
-    "build": "",
     "runtime": {
       "type": "dynamic",
       "entrypoint": "server.js"
